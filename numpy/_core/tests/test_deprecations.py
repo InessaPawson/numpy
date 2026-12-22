@@ -726,3 +726,12 @@ class TestRequireStringOfRequirements(_DeprecationTestCase):
     @pytest.mark.parametrize("requirements", ["C", "F_CONTIGUOUS", ["C", "A", "W"]])
     def test_not_deprecated(self, requirements):
         self.assert_not_deprecated(np.require, args=(np.ones(3), None, requirements))
+
+
+class TestAssertArrayCompare(_DeprecationTestCase):
+    # Deprecation in NumPy 2.7
+    message = "numpy.testing.assert_array_compare is deprecated."
+
+    def test_assert_array_compare_deprecated(self):
+        self.assert_deprecated(
+            lambda: np.testing.assert_array_compare(np.equal, [1, 2], [1, 2]))

@@ -101,12 +101,12 @@ assert_type(np.testing.assert_approx_equal("1", "2", err_msg="fail"), None)
 assert_type(np.testing.assert_approx_equal(1, 1.0, verbose=True), None)
 assert_type(np.testing.assert_approx_equal(1, 1.0001, significant=2), None)
 
-assert_type(np.testing.assert_array_compare(func2, AR_i8, AR_f8, err_msg="test"), None)
-assert_type(np.testing.assert_array_compare(func2, AR_i8, AR_f8, verbose=True), None)
-assert_type(np.testing.assert_array_compare(func2, AR_i8, AR_f8, header="header"), None)
-assert_type(np.testing.assert_array_compare(func2, AR_i8, AR_f8, precision=np.int64()), None)
-assert_type(np.testing.assert_array_compare(func2, AR_i8, AR_f8, equal_nan=False), None)
-assert_type(np.testing.assert_array_compare(func2, AR_i8, AR_f8, equal_inf=True), None)
+assert_type(np.testing.assert_array_compare(func2, AR_i8, AR_f8, err_msg="test"), None)  # type: ignore[deprecated]  # pyright: ignore[reportDeprecated]
+assert_type(np.testing.assert_array_compare(func2, AR_i8, AR_f8, verbose=True), None)  # type: ignore[deprecated]  # pyright: ignore[reportDeprecated]
+assert_type(np.testing.assert_array_compare(func2, AR_i8, AR_f8, header="header"), None)  # type: ignore[deprecated]  # pyright: ignore[reportDeprecated]
+assert_type(np.testing.assert_array_compare(func2, AR_i8, AR_f8, precision=np.int64()), None)  # type: ignore[deprecated]  # pyright: ignore[reportDeprecated]
+assert_type(np.testing.assert_array_compare(func2, AR_i8, AR_f8, equal_nan=False), None)  # type: ignore[deprecated]  # pyright: ignore[reportDeprecated]
+assert_type(np.testing.assert_array_compare(func2, AR_i8, AR_f8, equal_inf=True), None)  # type: ignore[deprecated]  # pyright: ignore[reportDeprecated]
 
 assert_type(np.testing.assert_array_equal(AR_i8, AR_f8), None)
 assert_type(np.testing.assert_array_equal(AR_i8, AR_f8, err_msg="test"), None)

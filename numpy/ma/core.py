@@ -8844,7 +8844,8 @@ def assert_array_equal(actual, desired, err_msg='', verbose=True, *,
 
     """
     __tracebackhide__ = True  # Hide traceback for py.test
-    from numpy.testing import assert_array_compare, build_err_msg
+    from numpy.testing import build_err_msg
+    from numpy.testing._private.utils import _assert_array_compare
 
     actual = asanyarray(actual)
     desired = asanyarray(desired)
@@ -8888,9 +8889,9 @@ def assert_array_equal(actual, desired, err_msg='', verbose=True, *,
             raise AssertionError(append_arrays(msg))
 
     try:
-        assert_array_compare(operator.__eq__, actual.filled(0),
-                             desired.filled(0), err_msg=err_msg,
-                             verbose=False, header=header, strict=strict)
+        _assert_array_compare(operator.__eq__, actual.filled(0),
+                              desired.filled(0), err_msg=err_msg,
+                              verbose=False, header=header, strict=strict)
     except AssertionError as exc:
         raise AssertionError(append_arrays(str(exc))) from None
 

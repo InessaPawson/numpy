@@ -8,7 +8,6 @@ import operator
 
 import numpy as np
 import numpy._core.umath as umath
-import numpy.testing
 from numpy import ndarray
 from numpy.testing import (  # noqa: F401
     assert_,
@@ -17,6 +16,7 @@ from numpy.testing import (  # noqa: F401
     assert_raises,
     build_err_msg,
 )
+from numpy.testing._private.utils import _assert_array_compare
 
 from .core import filled, getmask, mask_or, masked, masked_array, nomask
 
@@ -216,11 +216,11 @@ def assert_array_compare(comparison, x, y, err_msg='', verbose=True, header='',
                             header=header, names=('x', 'y'))
         raise ValueError(msg)
     # OK, now run the basic tests on filled versions
-    return np.testing.assert_array_compare(comparison,
-                                           x.filled(fill_value),
-                                           y.filled(fill_value),
-                                           err_msg=err_msg,
-                                           verbose=verbose, header=header)
+    return _assert_array_compare(comparison,
+                                 x.filled(fill_value),
+                                 y.filled(fill_value),
+                                 err_msg=err_msg,
+                                 verbose=verbose, header=header)
 
 
 def assert_array_equal(x, y, err_msg='', verbose=True):

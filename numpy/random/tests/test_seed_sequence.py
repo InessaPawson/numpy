@@ -1,11 +1,7 @@
 import numpy as np
 from numpy.random import SeedSequence
-from numpy.testing import (
-    assert_array_compare,
-    assert_array_equal,
-    assert_raises,
-    assert_raises_regex,
-)
+from numpy.testing import assert_array_equal, assert_raises, assert_raises_regex
+from numpy.testing._private.utils import _assert_array_compare
 
 
 def test_reference_data():
@@ -65,7 +61,7 @@ def test_zero_padding():
     # trailing 0s.
     ss0 = SeedSequence(42)
     ss1 = SeedSequence(42 << 32)
-    assert_array_compare(
+    _assert_array_compare(
         np.not_equal,
         ss0.generate_state(4),
         ss1.generate_state(4))
@@ -78,7 +74,7 @@ def test_zero_padding():
 
     # Regression test for gh-16539 to ensure that the implicit 0s don't
     # conflict with spawn keys.
-    assert_array_compare(
+    _assert_array_compare(
         np.not_equal,
         SeedSequence(42, spawn_key=(0,)).generate_state(4),
         expected42)

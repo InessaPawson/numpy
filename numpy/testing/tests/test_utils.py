@@ -1335,7 +1335,7 @@ class TestAssertAllclose:
 
     def test_equal_nan_default(self):
         # Make sure equal_nan default behavior remains unchanged. (All
-        # of these functions use assert_array_compare under the hood.)
+        # of these functions use _assert_array_compare under the hood.)
         # None of these should raise.
         a = np.array([np.nan])
         b = np.array([np.nan])

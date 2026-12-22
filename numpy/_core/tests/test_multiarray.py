@@ -51,7 +51,6 @@ from numpy.testing import (
     assert_allclose,
     assert_almost_equal,
     assert_array_almost_equal,
-    assert_array_compare,
     assert_array_equal,
     assert_array_less,
     assert_equal,
@@ -63,6 +62,7 @@ from numpy.testing import (
     temppath,
 )
 from numpy.testing._private.utils import (
+    _assert_array_compare,
     _no_tracing,
     longdouble_fpe_mark,
     requires_deep_recursion,
@@ -87,8 +87,8 @@ def assert_arg_sorted(arr, arg):
 
 def assert_arr_partitioned(kth, k, arr_part):
     assert_equal(arr_part[k], kth)
-    assert_array_compare(operator.__le__, arr_part[:k], kth)
-    assert_array_compare(operator.__ge__, arr_part[k:], kth)
+    _assert_array_compare(operator.__le__, arr_part[:k], kth)
+    _assert_array_compare(operator.__ge__, arr_part[k:], kth)
 
 
 def _aligned_zeros(shape, dtype=float, order="C", align=None):
@@ -3994,7 +3994,7 @@ class TestMethods:
     def assert_partitioned(self, d, kth):
         prev = 0
         for k in np.sort(kth):
-            assert_array_compare(operator.__le__, d[prev:k], d[k],
+            _assert_array_compare(operator.__le__, d[prev:k], d[k],
                     err_msg=f'kth {k}')
             assert_((d[k:] >= d[k]).all(),
                     msg=f"kth {k}, {d[k:]!r} not greater equal {d[k]!r}")

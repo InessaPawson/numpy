@@ -221,6 +221,10 @@ def assert_approx_equal(
 ) -> None: ...
 
 #
+@deprecated(
+    "numpy.testing.assert_array_compare is deprecated. Use assert_array_equal, assert_array_less or "
+    "assert_allclose instead, or assert on the result of the comparison directly."
+)
 def assert_array_compare(
     comparison: _ComparisonFunc,
     x: ArrayLike,

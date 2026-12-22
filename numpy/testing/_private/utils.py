@@ -746,9 +746,9 @@ def assert_approx_equal(actual, desired, significant=7, err_msg='',
         raise AssertionError(msg)
 
 
-def assert_array_compare(comparison, x, y, err_msg='', verbose=True, header='',
-                         precision=6, equal_nan=True, equal_inf=True,
-                         *, strict=False, names=('ACTUAL', 'DESIRED')):
+def _assert_array_compare(comparison, x, y, err_msg='', verbose=True, header='',
+                          precision=6, equal_nan=True, equal_inf=True,
+                          *, strict=False, names=('ACTUAL', 'DESIRED')):
     __tracebackhide__ = True  # Hide traceback for py.test
     from numpy._core import all, array2string, errstate, inf, isnan, max, object_
 
@@ -999,6 +999,34 @@ def assert_array_compare(comparison, x, y, err_msg='', verbose=True, header='',
         raise ValueError(msg)
 
 
+def assert_array_compare(comparison, x, y, err_msg='', verbose=True, header='',
+                         precision=6, equal_nan=True, equal_inf=True,
+                         *, strict=False, names=('ACTUAL', 'DESIRED')):
+    """
+    Raises an AssertionError if a comparison of two array_like objects fails.
+
+    .. deprecated:: 2.7
+        `assert_array_compare` is deprecated. Use `assert_array_equal`,
+        `assert_array_less` or `assert_allclose` instead, or assert on the
+        result of the comparison directly.
+
+    """
+    __tracebackhide__ = True  # Hide traceback for py.test
+    # Deprecated in NumPy 2.7, 2026-12-21
+    warnings.warn(
+        "numpy.testing.assert_array_compare is deprecated. Use "
+        "assert_array_equal, assert_array_less or assert_allclose instead, "
+        "or assert on the result of the comparison directly. "
+        "(Deprecated NumPy 2.7)",
+        DeprecationWarning,
+        stacklevel=2,
+    )
+    _assert_array_compare(comparison, x, y, err_msg=err_msg, verbose=verbose,
+                          header=header, precision=precision,
+                          equal_nan=equal_nan, equal_inf=equal_inf,
+                          strict=strict, names=names)
+
+
 def assert_array_equal(actual, desired, err_msg='', verbose=True, *,
                        strict=False):
     """
@@ -1128,9 +1156,9 @@ def assert_array_equal(actual, desired, err_msg='', verbose=True, *,
      DESIRED: array([2., 2., 2.], dtype=float32)
     """
     __tracebackhide__ = True  # Hide traceback for py.test
-    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
-                         verbose=verbose, header='Arrays are not equal',
-                         strict=strict)
+    _assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+                          verbose=verbose, header='Arrays are not equal',
+                          strict=strict)
 
 
 def assert_array_almost_equal(actual, desired, decimal=6, err_msg='',
@@ -1229,7 +1257,7 @@ def assert_array_almost_equal(actual, desired, decimal=6, err_msg='',
 
         return z < 1.5 * 10.0**(-decimal)
 
-    assert_array_compare(compare, actual, desired, err_msg=err_msg, verbose=verbose,
+    _assert_array_compare(compare, actual, desired, err_msg=err_msg, verbose=verbose,
              header=f'Arrays are not almost equal to {decimal} decimals',
              precision=decimal)
 
@@ -1343,12 +1371,12 @@ def assert_array_less(x, y, err_msg='', verbose=True, *, strict=False):
      y: array([5, 5])
     """
     __tracebackhide__ = True  # Hide traceback for py.test
-    assert_array_compare(operator.__lt__, x, y, err_msg=err_msg,
-                         verbose=verbose,
-                         header='Arrays are not strictly ordered `x < y`',
-                         equal_inf=False,
-                         strict=strict,
-                         names=('x', 'y'))
+    _assert_array_compare(operator.__lt__, x, y, err_msg=err_msg,
+                          verbose=verbose,
+                          header='Arrays are not strictly ordered `x < y`',
+                          equal_inf=False,
+                          strict=strict,
+                          names=('x', 'y'))
 
 
 def runstring(astr, dict):
@@ -1780,9 +1808,9 @@ def assert_allclose(actual, desired, rtol=1e-7, atol=0, equal_nan=True,
     else:
         atol_str = f"{atol:g}"
     header = f'Not equal to tolerance rtol={rtol:g}, atol={atol_str}'
-    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
-                         verbose=verbose, header=header, equal_nan=equal_nan,
-                         strict=strict)
+    _assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+                          verbose=verbose, header=header, equal_nan=equal_nan,
+                          strict=strict)
 
 
 def assert_array_almost_equal_nulp(x, y, nulp=1):

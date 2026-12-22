@@ -1,0 +1,7 @@
+``numpy.testing.assert_array_compare`` is deprecated
+----------------------------------------------------
+``numpy.testing.assert_array_compare`` is an undocumented helper that the
+public assertion functions are built on, and is now deprecated. Use
+`numpy.testing.assert_array_equal`, `numpy.testing.assert_array_less` or
+`numpy.testing.assert_allclose` instead, or assert on the result of the
+comparison directly.
